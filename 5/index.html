@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script>
-  MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+                     macros: { ensuremath: ['{#1}', 1] } },
               options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] } };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -309,8 +310,8 @@ effective planning horizon. “Action at <span class="math inline">\(s_0\)</span
 <h3 class="unnumbered">(i) How the policy changes with <span class="math inline">\(\gamma\)</span></h3>
 <p><strong><span class="math inline">\(\gamma=0.9\)</span> (and 0.95, 0.7): the shortest path, chosen for safety.</strong> From the start, the
 arrows trace
-<span class="math display">\[(1,1)\xrightarrow{\ensuremath{\rightarrow}}(2,1)\xrightarrow{\ensuremath{\uparrow}}(2,2)\xrightarrow{\ensuremath{\uparrow}}(2,3)\xrightarrow{\ensuremath{\uparrow}}(2,4)
-\xrightarrow{\ensuremath{\rightarrow}}(3,4)\xrightarrow{\ensuremath{\rightarrow}}(4,4),\]</span>
+<span class="math display">\[(1,1)\xrightarrow{\rightarrow}(2,1)\xrightarrow{\uparrow}(2,2)\xrightarrow{\uparrow}(2,3)\xrightarrow{\uparrow}(2,4)
+\xrightarrow{\rightarrow}(3,4)\xrightarrow{\rightarrow}(4,4),\]</span>
 which takes 6 moves. That is the minimum: the Manhattan distance is <span class="math inline">\(3+3=6\)</span>, and the wall does not
 lengthen it. Several routes have 6 moves. The policy picks the one that reaches the goal
 along the top row, where no slip can land in the lava. Moving right from <span class="math inline">\((3,4)\)</span>, a slip goes
